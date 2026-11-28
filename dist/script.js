@@ -1,12 +1,12 @@
 "use strict";
-//Samuel Affram - Lab 11
-//console.log("1. Starting");
-//setTimeout(function() {
-//console.log("2. This runs later");
-//}, 1000);
-//console.log("3. This runs immediately");
-if (localStorage.getItem("theme") === "dark") {
-    document.body.classList.add("dark");
+//Samuel Affram - Lab 12
+function applyStoredTheme() {
+    if (getStoredTheme() === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+}
+function getStoredTheme() {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
 }
 const zipInput = document.getElementById("zip");
 const zipPattern = /^\d{5}$/;
@@ -15,17 +15,14 @@ zipInput.addEventListener("input", () => {
     console.log(isValidZip);
 });
 const myName = "Samuel Affram";
-let labsCompleted = 10;
+let labsCompleted = 11;
 let isEnabled = false;
 labsCompleted = labsCompleted + 1;
 console.log(`${myName} has completed ${labsCompleted} labs.`);
+//const likeBtn = document.querySelector("#like-btn") as HTMLElement;
+//const likeCount = document.querySelector("#like-count") as HTMLElement;
 const likeBtn = document.querySelector("#like-btn");
 const likeCount = document.querySelector("#like-count");
-//let likes = 0;
-//function incrementLikes(){
-//    likes = likes + 1;
-//    updateLikeDisplay();
-//}
 const LikeCounter = {
     likes: Number(localStorage.getItem("likes")) || 0,
     increment() {
@@ -34,13 +31,25 @@ const LikeCounter = {
         this.render();
     },
     render() {
-        likeCount.textContent = `${this.likes} likes`;
+        if (likeCount) {
+            likeCount.textContent = `${this.likes} likes`;
+        }
     }
 };
 LikeCounter.render(); // show the saved count immediately on load
+function formatLikes(value) {
+    if (typeof value === "string") {
+        return `${parseInt(value, 10)} likes`;
+    }
+    return `${value} likes`;
+}
+console.log(formatLikes(7)); // "7 likes"
+console.log(formatLikes("7")); // "7 likes"
 const likeMessage = document.querySelector("#like-message");
 function updateLikeDisplay(count) {
-    likeCount.textContent = `${count} likes`;
+    if (likeCount) {
+        likeCount.textContent = `${count} likes`;
+    }
     if (count >= 10) {
         likeMessage.textContent = "Wow, thanks for all the likes!";
     }
@@ -51,13 +60,13 @@ function updateLikeDisplay(count) {
         likeMessage.textContent = "";
     }
 }
-if (likeBtn) {
+if (likeBtn && likeCount) {
     likeBtn.addEventListener("click", function () {
         LikeCounter.increment();
     });
 }
 else {
-    console.warn("like-btn not found on this page");
+    console.warn("Like button or count element missing from the page");
 }
 const themeBtn = document.querySelector("#theme-btn");
 themeBtn.addEventListener("click", function () {
@@ -65,9 +74,6 @@ themeBtn.addEventListener("click", function () {
     const isDark = document.body.classList.contains("dark");
     localStorage.setItem("theme", isDark ? "dark" : "light");
 });
-//themeBtn.addEventListener("click", function(){
-//    document.body.classList.toggle("dark");
-//});
 const goals = ["HTML", "CSS", "JavaScript", "Git"];
 const goalsList = document.querySelector("#goals-list");
 goals.forEach(function (goal) {
@@ -75,17 +81,6 @@ goals.forEach(function (goal) {
     item.textContent = goal;
     goalsList.appendChild(item);
 });
-//function createLikeCounter() {
-//    let likes = 0; //private, in other words not public
-//    return {
-//        increment() {
-//            likes++;
-//            updateLikeDisplay(likes);
-//        },
-//        getLikes() { return likes; }
-//    }; 
-//}
-//const counter = createLikeCounter();
 function getGreetingAfterDelay() {
     return new Promise(function (resolve) {
         setTimeout(function () {
@@ -93,9 +88,6 @@ function getGreetingAfterDelay() {
         }, 800);
     });
 }
-//getGreetingAfterDelay().then(function(message) {
-//   console.log(message);
-//});
 async function showGreeting() {
     const message = await getGreetingAfterDelay();
     console.log(message);
@@ -112,6 +104,7 @@ async function loadFact() {
         }
         const data = (await response.json());
         factDisplay.textContent = data.fact;
+        saveToStorage("lastFact", data);
     }
     catch (error) {
         factDisplay.textContent = "Couldn't load a fact right now. Try again";
@@ -127,13 +120,25 @@ locationBtn.addEventListener("click", function () {
             "Geolocation isn't supported.";
         return;
     }
-    navigator.geolocation.getCurrentPosition(function (position) {
-        const lat = position.coords.latitude.toFixed(2);
-        const lon = position.coords.longitude.toFixed(2);
-        locationDisplay.textContent = `You're near ${lat}, ${lon}`;
-    }, function (error) {
-        locationDisplay.textContent =
-            "Location access was denied.";
-        console.warn(error);
-    });
 });
+navigator.geolocation.getCurrentPosition(function (position) {
+    const here = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+        accuracy: position.coords.accuracy,
+    };
+    locationDisplay.textContent =
+        `You're near ${here.latitude.toFixed(2)}, ${here.longitude.toFixed(2)}`;
+}, function (error) { });
+function saveToStorage(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+}
+function loadFromStorage(key) {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+}
+saveToStorage("likes", 5);
+const savedLikes = loadFromStorage("likes");
+const savedFact = loadFromStorage("lastFact");
+console.log("Loaded number:", savedLikes);
+console.log("Loaded CatFact:", savedFact?.fact);
