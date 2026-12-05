@@ -114,6 +114,23 @@ async function loadFact() {
 factBtn.addEventListener("click", loadFact);
 const locationBtn = document.querySelector("#location-btn");
 const locationDisplay = document.querySelector("#location-display");
+function demoPartialLocation() {
+    const empty = {};
+    console.log("PartialLocation with no properties at all is valid:", empty);
+}
+function demoFixedLocation() {
+    const fixed = {
+        latitude: 41.88,
+        longitude: -87.63,
+        accuracy: 10,
+    };
+    // Uncomment the line below, then run npx tsc, to produce your
+    // required screenshot:
+    //fixed.latitude = 50;
+    console.log("FixedLocation value (read-only, all three properties guaranteed present):", fixed.latitude, fixed.longitude, fixed.accuracy);
+}
+demoPartialLocation();
+demoFixedLocation();
 locationBtn.addEventListener("click", function () {
     if (!("geolocation" in navigator)) {
         locationDisplay.textContent =

@@ -1,4 +1,4 @@
-<!--Samuel Affram - Lab 6-->
+<!--Samuel Affram - Lab 13-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -90,13 +90,37 @@
 
     <button id="location-btn">Share My Location</button>
     <p id="location-display"></p>
+
     
     </main>
-
+    <h2>Vue Demo (separate from the counter above)</h2>
+    <div id="vue-demo">
+        <p>{{ likes }} likes</p>
+        <button @click="increment">Like this page</button>
+        <p v-if="likes >= 5">Thanks for all the love!</p>
+    </div>
     <footer>
         <p>&copy; 2026 Samuel Affram</p>
     </footer>
 
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
     <script src="dist/script.js"></script>
+    
+    <script>
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return { likes: 0 };
+         },
+            methods: {
+                increment() {
+                    this.likes++;
+            }
+         }
+        }).mount("#vue-demo");
+    </script>
+    
 </body>
 </html>
