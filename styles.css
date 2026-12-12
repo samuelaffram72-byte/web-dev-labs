@@ -13,7 +13,7 @@ h1 {
 
 header {
     padding: 24px;
-    background-color: #0f9488;
+    background-color: #2f6f66;
     color: white;
     margin-bottom:  16px;
     position: sticky;
@@ -38,6 +38,17 @@ header {
 }
 #main-nav a:hover {
     background-color: #14b8a6;
+}
+
+/* LMS link */
+.lms-link,
+.lms-link:visited {
+  color: #0b5394;
+  text-decoration: underline;
+}
+
+.lms-link:hover {
+  color: #073763;
 }
 
 table {
@@ -107,4 +118,9 @@ input, textarea, select {
 body.dark {
   background-color: #111827;
   color: #f1f5f9;
+}
+
+body.dark .lms-link,
+body.dark .lms-link:visited {
+  color: #9fc5ff;
 }
