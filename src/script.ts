@@ -230,5 +230,4 @@ const savedFact = loadFromStorage<CatFact>("lastFact");
 console.log("Loaded number:", savedLikes);
 console.log("Loaded CatFact:", savedFact?.fact);
 
-LikeCounter.likes = "five"; // intentional type error for CI demo
 
